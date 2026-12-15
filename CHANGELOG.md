@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.1
+
+- Round inverter and Daly sensor values on the ESP32 before sending them to Home Assistant to reduce history entries from small fluctuations.
+- Add a persistent Solar Panels switch in the web interface and Home Assistant. Turning it off stops PV readings, pauses the daily PV energy counter, and suppresses the low PV voltage and low PV energy warnings. The inverter dashboard also hides the solar blocks, PV graph series, and yield badge.
+- Treat the Daly board and MOSFET temperature register value `0xFFFF` as missing data to keep bogus 65,495 °C readings out of Home Assistant history.
+
 ## v1.5.0
 
 - Enabled firmware updates from the web interface and kept native ESPHome OTA.

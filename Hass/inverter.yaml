@@ -46,6 +46,48 @@ sections:
         #   name: Котёл
         grid_options:
           columns: full
+        visibility:
+          - condition: state
+            entity: switch.anenji_solnechnye_paneli
+            state_not: "off"
+      - type: custom:home-flow-card
+        animate_numbers: true
+        clickable_entities: true
+        display_zero_lines: true
+        base_decimals: 0
+        kilo_decimals: 1
+        min_flow_rate: 0.75
+        max_flow_rate: 6
+        max_expected_power: 4200
+        min_expected_power: 0.01
+        grid:
+          entity: sensor.anenji_grid_power
+          name: Сеть
+        battery:
+          entity: sensor.anenji_battery_power
+          name: Батарея
+          invert_state: true
+          state_of_charge: sensor.daly_soc
+          state_of_charge_position: before_value
+          state_of_charge_severity:
+            red: 20
+            yellow: 40
+        home:
+          entity: sensor.anenji_load_power
+          name: Дом
+          override_state: true
+        # Optional boiler. Uncomment if both entities exist in your HA.
+        # heat_pump:
+        #   entity: sensor.boiler_power
+        #   climate: climate.otoplenie_baxi
+        #   status: temperature
+        #   name: Котёл
+        grid_options:
+          columns: full
+        visibility:
+          - condition: state
+            entity: switch.anenji_solnechnye_paneli
+            state: "off"
       - type: custom:power-flow-card-plus
         entities:
           battery:
@@ -96,6 +138,61 @@ sections:
         disable_dots: false
         grid_options:
           columns: full
+        visibility:
+          - condition: state
+            entity: switch.anenji_solnechnye_paneli
+            state_not: "off"
+      - type: custom:power-flow-card-plus
+        entities:
+          battery:
+            entity:
+              consumption: sensor.anenji_charging_power
+              production: sensor.anenji_discharging_power
+            state_of_charge: sensor.daly_soc
+            display_state: one_way
+            color_value: true
+            use_metadata: false
+          grid:
+            entity:
+              consumption: sensor.anenji_grid_power
+            use_metadata: false
+            color_value: true
+            secondary_info:
+              entity: sensor.anenji_grid_voltage
+          home:
+            entity: sensor.anenji_load_power
+            subtract_individual: false
+            override_state: true
+            secondary_info:
+              entity: sensor.anenji_load
+              unit_of_measurement: '%'
+              display_zero: true
+              icon: mdi:power-plug
+        clickable_entities: true
+        display_zero_lines:
+          mode: transparency
+          transparency: 70
+          grey_color:
+            - 189
+            - 189
+            - 189
+        use_new_flow_rate_model: true
+        w_decimals: 0
+        kw_decimals: 1
+        min_flow_rate: 0.75
+        max_flow_rate: 6
+        max_expected_power: 4200
+        min_expected_power: 0.01
+        watt_threshold: 1000
+        transparency_zero_lines: 0
+        sort_individual_devices: false
+        disable_dots: false
+        grid_options:
+          columns: full
+        visibility:
+          - condition: state
+            entity: switch.anenji_solnechnye_paneli
+            state: "off"
   - type: grid
     column_span: 2
     cards:
@@ -214,6 +311,110 @@ sections:
           day_pv_energy_108: sensor.anenji_pv_energy_today
         grid_options:
           columns: full
+        visibility:
+          - condition: state
+            entity: switch.anenji_solnechnye_paneli
+            state_not: "off"
+      - cardstyle: lite
+        wide: false
+        large_font: false
+        show_solar: false
+        show_battery: true
+        show_grid: true
+        center_no_grid: false
+        card_height: 100%
+        card_width: 100%
+        decimal_places: 1
+        decimal_places_energy: 1
+        dynamic_line_width: true
+        max_line_width: 4
+        min_line_width: 2
+        inverter:
+          modern: true
+          colour: '#69a9d3'
+          autarky: power
+          auto_scale: true
+          three_phase: false
+          label_autarky: Инвертор
+        battery:
+          shutdown_soc: 20
+          count: 1
+          show_daily: false
+          max_power: 4200
+          dynamic_colour: true
+          linear_gradient: true
+          animate: false
+          show_remaining_energy: false
+          remaining_energy_to_shutdown: true
+          invert_flow: true
+          show_absolute: false
+          invert_power: false
+          hide_soc: false
+          colour: '#2eaa17'
+          auto_scale: false
+        load:
+          colour: '#c88a4d'
+          off_colour: '#9e9e9e'
+          dynamic_colour: true
+          dynamic_icon: false
+          aux_dynamic_colour: true
+          off_threshold: 0
+          show_daily: false
+          show_aux: false
+          show_daily_aux: false
+          invert_aux: false
+          invert_load: false
+          show_absolute_aux: false
+          animation_speed: 4
+          max_power: 4200
+          aux_type: default
+          additional_loads: 0
+          aux_loads: 0
+          load1_icon: default
+          load2_icon: default
+          auto_scale: true
+          path_threshold: 100
+          invert_flow: false
+          essential_name: Дом
+        grid:
+          colour: '#13aef0'
+          grid_name: Сеть
+          show_daily_buy: false
+          show_daily_sell: false
+          show_nonessential: false
+          nonessential_icon: default
+          additional_loads: 0
+          invert_grid: false
+          animation_speed: 8
+          max_power: 4200
+          auto_scale: true
+          energy_cost_decimals: 2
+          show_absolute: false
+          off_threshold: 0
+          invert_flow: false
+        type: custom:sunsynk-power-flow-card
+        entities:
+          inverter_voltage_154: sensor.anenji_inverter_voltage
+          load_frequency_192: sensor.anenji_load_frequency
+          inverter_current_164: sensor.anenji_inverter_current
+          inverter_power_175: sensor.anenji_inverter_power
+          grid_power_169: sensor.anenji_grid_power
+          battery_voltage_183: sensor.anenji_battery_voltage
+          battery_soc_184: sensor.daly_soc
+          battery_power_190: sensor.anenji_battery_power
+          battery_current_191: sensor.anenji_battery_current
+          grid_ct_power_172: sensor.anenji_grid_power
+          battery_temp_182: sensor.daly_temperature
+          dc_transformer_temp_90: sensor.anenji_dc_dc_temperature
+          radiator_temp_91: sensor.anenji_inverter_temperature
+          grid_voltage: sensor.anenji_grid_voltage
+          essential_power: sensor.anenji_load_power
+        grid_options:
+          columns: full
+        visibility:
+          - condition: state
+            entity: switch.anenji_solnechnye_paneli
+            state: "off"
   - type: grid
     column_span: 3
     cards:
@@ -246,6 +447,28 @@ sections:
             name: Разряд
         grid_options:
           columns: full
+        visibility:
+          - condition: state
+            entity: switch.anenji_solnechnye_paneli
+            state_not: "off"
+      - type: history-graph
+        title: Мощность
+        hours_to_show: 24
+        entities:
+          - entity: sensor.anenji_grid_power
+            name: Сеть
+          - entity: sensor.anenji_load_power
+            name: Нагрузка
+          - entity: sensor.anenji_charging_power
+            name: Заряд
+          - entity: sensor.anenji_discharging_power
+            name: Разряд
+        grid_options:
+          columns: full
+        visibility:
+          - condition: state
+            entity: switch.anenji_solnechnye_paneli
+            state: "off"
       - type: history-graph
         title: Заряд батареи
         hours_to_show: 24
@@ -324,6 +547,10 @@ badges:
     entity: sensor.anenji_pv_energy_today
     name: Выработка PV сегодня
     show_name: true
+    visibility:
+      - condition: state
+        entity: switch.anenji_solnechnye_paneli
+        state_not: "off"
   - type: entity
     show_name: true
     show_state: true

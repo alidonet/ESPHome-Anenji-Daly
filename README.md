@@ -26,10 +26,10 @@ The inverter firmware has been tested only with the Anenji 4.2 kW. It may also w
    after receiving telemetry and reconnects on startup. When replacing a BMS, a failed
    connection attempt keeps the previous choice.
 
-Defaults are a 30-second Daly poll interval,
-a 20-second inverter poll interval, and an 80-register Daly status request. If your
-BMS does not respond to the extended request, choose **62 registers** in **Daly
-telemetry mode** and retry.
+The default polling intervals are 30 seconds for Daly and 20 seconds for the inverter.
+**Daly telemetry mode** defaults to **80 registers**. Switch to **62 registers**
+if basic readings such as battery voltage, current, and state of charge do not
+update. Keep **80 registers** if only the board or MOSFET temperature is missing.
 
 Use **Daly poll interval** and **Inverter poll interval** in the web interface
 under **Polling**, or in the Gateway settings in Home Assistant. Both offer
